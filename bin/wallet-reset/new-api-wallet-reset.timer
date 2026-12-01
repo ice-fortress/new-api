@@ -1,0 +1,10 @@
+[Unit]
+Description=Reset New API wallets at 06:00 Shanghai time on day 1
+
+[Timer]
+OnCalendar=*-*-01 06:00:00 Asia/Shanghai
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

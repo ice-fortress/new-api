@@ -1,0 +1,12 @@
+[Unit]
+Description=Reset New API wallet balances for the month
+
+[Service]
+Type=oneshot
+# Set NEW_API_WALLET_STATUS_URL to the published /api/status URL in this file.
+EnvironmentFile=-%h/.config/new-api-wallet-reset.env
+ExecStart=/usr/bin/sg docker -c "exec /usr/bin/python3 %h/.local/lib/new-api-wallet-reset/reset.py"
+ExecStopPost=/usr/bin/sg docker -c "exec /usr/bin/python3 %h/.local/lib/new-api-wallet-reset/reset.py recover"
+TimeoutStartSec=8min
+TimeoutStopSec=3min
+UMask=0077
